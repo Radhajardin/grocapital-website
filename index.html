@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GroCapital - Strategic Liquidity for India's Growth Leaders</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #ffffff;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-weight: 600;
+        }
+
+        /* Header */
+        header {
+            background: #001F3F;
+            color: #ffffff;
+            padding: 1.5rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #B8860B;
+            font-family: Georgia, serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #B8860B;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #001F3F 0%, #003d7a 100%);
+            color: #ffffff;
+            padding: 180px 2rem 120px;
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #B8860B;
+            font-weight: 500;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        .hero .indian-businesses {
+            font-size: 1.1rem;
+            color: #B8860B;
+            font-weight: 500;
+            margin-bottom: 3rem;
+        }
+
+        .capital-statement {
+            background: rgba(184, 134, 11, 0.1);
+            border-left: 4px solid #B8860B;
+            padding: 1.5rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            text-align: left;
+            font-size: 1.05rem;
+        }
+
+        /* Three Pillars Section */
+        .pillars {
+            max-width: 1200px;
+            margin: -60px auto 80px;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .pillar-card {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid #B8860B;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .pillar-card h3 {
+            color: #001F3F;
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pillar-card .ticket-size {
+            color: #B8860B;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .pillar-card p {
+            color: #5a6c7d;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .pillar-card ul {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .pillar-card ul li {
+            padding: 0.5rem 0;
+            color: #5a6c7d;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .pillar-card ul li:before {
+            content: "✓";
+            color: #B8860B;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #001F3F;
+            color: #ffffff;
+            padding: 0.9rem 2rem;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background 0.3s;
+            font-weight: 500;
+        }
+
+        .cta-button:hover {
+            background: #003d7a;
+        }
+
+        /* Solutions Section */
+        .solutions {
+            padding: 80px 2rem;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #001F3F;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #5a6c7d;
+            font-size: 1.15rem;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .solution-item {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .solution-item h3 {
+            color: #001F3F;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .solution-item p {
+            color: #5a6c7d;
+            line-height: 1.7;
+        }
+
+        /* Process Section */
+        .process {
+            padding: 80px 2rem;
+            background: #ffffff;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #B8860B;
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+        }
+
+        .step h3 {
+            color: #001F3F;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .step p {
+            color: #5a6c7d;
+            line-height: 1.6;
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 2rem;
+            background: #001F3F;
+            color: #ffffff;
+        }
+
+        .about .section-title {
+            color: #ffffff;
+        }
+
+        .about .section-subtitle {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.9;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .mission-statement {
+            background: rgba(184, 134, 11, 0.15);
+            border-left: 4px solid #B8860B;
+            padding: 2rem;
+            margin: 2rem 0;
+            font-size: 1.15rem;
+            font-style: italic;
+        }
+
+        /* Founders & Vision Section */
+        .founders {
+            padding: 80px 2rem;
+            background: #ffffff;
+            color: #2c3e50;
+        }
+
+        .founders .section-title {
+            color: #001F3F;
+        }
+
+        .founders-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            line-height: 1.9;
+        }
+
+        .founders-content p {
+            margin-bottom: 1.4rem;
+        }
+
+        .founders-list {
+            margin: 1.5rem 0 0 1.2rem;
+        }
+
+        .founders-list li {
+            margin-bottom: 0.8rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 2rem;
+            background: #f8f9fa;
+            text-align: center;
+        }
+
+        .contact-info {
+            max-width: 600px;
+            margin: 3rem auto 0;
+            background: #ffffff;
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .contact-item {
+            margin-bottom: 2rem;
+        }
+
+        .contact-item h3 {
+            color: #001F3F;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item p {
+            color: #5a6c7d;
+            font-size: 1.05rem;
+        }
+
+        .contact-item a {
+            color: #B8860B;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: #001F3F;
+            color: #ffffff;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .pillars {
+                grid-template-columns: 1fr;
+                margin-top: -40px;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">GroCapital</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#solutions">Solutions</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#founders">Founders</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>Strategic Liquidity for India's Growth Leaders</h1>
+        <p class="subtitle">Speed. Structure. Discretion.</p>
+        <p>GroCapital provides private, short-term bridge capital for established Indian businesses through three dedicated verticals. We help promoters act decisively when opportunities move faster than traditional banking timelines.</p>
+        <p class="indian-businesses">Built for Indian businesses that need capital in days, not months.</p>
+        
+        <div class="capital-statement">
+            <strong>Private facilities from ₹25 Lakhs to ₹50 Crores</strong>, structured and disbursed within 24–48 hours following professional internal review.
+        </div>
+    </section>
+
+    <section class="pillars">
+        <div class="pillar-card">
+            <h3>SME Growth Capital</h3>
+            <div class="ticket-size">₹25 Lakhs – ₹11 Crores</div>
+            <p>Money for your business in 2-3 days. For GST payments, stock purchase, orders, or short business gaps. When banks take months, we work in days.</p>
+            <ul>
+                <li>Money in bank account within 24-48 hours</li>
+                <li>No heavy paperwork or CIBIL needed</li>
+                <li>Simple cash flow check, not complex scores</li>
+                <li>30-minute eligibility call</li>
+                <li>RTGS/NEFT transfer direct to your account</li>
+            </ul>
+            <a href="#contact" class="cta-button">Connect with SME Growth Desk</a>
+        </div>
+
+        <div class="pillar-card">
+            <h3>Institutional Banking Desk</h3>
+            <div class="ticket-size">₹1 Crore – ₹5 Crores</div>
+            <p>Institution-grade facilities at bank-linked pricing, structured and curated through our partner ecosystem. Designed for promoters seeking durable, compliant capital.</p>
+            <ul>
+                <li>₹1 Crore – ₹5 Crores via curated banking and NBFC partners</li>
+                <li>7–14 day sanction timelines with defined documentation pathways</li>
+                <li>Lower cost of capital versus pure private bridge funding</li>
+                <li>Zero-error processing and documentation support</li>
+                <li>Built for long-term working capital and capex requirements</li>
+            </ul>
+            <a href="#contact" class="cta-button">Connect with Institutional Banking Desk</a>
+        </div>
+
+        <div class="pillar-card">
+            <h3>Big Whale Desk</h3>
+            <div class="ticket-size">₹2 Crores – ₹50 Crores</div>
+            <p>Bespoke, promoter-level capital structures for complex mandates and time-sensitive opportunities. Senior-only conversations, absolute discretion.</p>
+            <ul>
+                <li>Mandates from ₹2 Crores to ₹50 Crores for established enterprises</li>
+                <li>MD-led structuring with direct promoter engagement</li>
+                <li>Customised repayment and security structures</li>
+                <li>Accelerated internal review within 48 hours</li>
+                <li>Non-interfering capital that co-exists with existing banking lines</li>
+            </ul>
+            <a href="#contact" class="cta-button">Connect with Big Whale Desk</a>
+        </div>
+    </section>
+
+    <section id="solutions" class="solutions">
+        <div class="container">
+            <h2 class="section-title">When You Need Us</h2>
+            <p class="section-subtitle">Real business situations where timing matters more than bank paperwork</p>
+            
+            <div class="solutions-grid">
+                <div class="solution-item">
+                    <h3>Stock Purchase</h3>
+                    <p>Supplier gives bulk discount but needs payment now. Get money fast to lock in the deal.</p>
+                </div>
+
+                <div class="solution-item">
+                    <h3>GST Payment</h3>
+                    <p>GST due tomorrow but cash tied up in orders. Bridge the gap without stress.</p>
+                </div>
+
+                <div class="solution-item">
+                    <h3>Export Order</h3>
+                    <p>Big order won but need working capital to deliver. Fund the gap till payment comes.</p>
+                </div>
+
+                <div class="solution-item">
+                    <h3>Tax Payment</h3>
+                    <p>Advance tax due but money coming next week. Short-term solution keeps business smooth.</p>
+                </div>
+
+                <div class="solution-item">
+                    <h3>Pending Bills</h3>
+                    <p>Good customers but paying late. Convert invoices to cash immediately.</p>
+                </div>
+
+                <div class="solution-item">
+                    <h3>LC Finance</h3>
+                    <p>Export letter of credit approved. Quick funds needed for shipment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="process">
+        <div class="container">
+            <h2 class="section-title">The 48-Hour Process</h2>
+            <p class="section-subtitle">From first call to money in your account in two business days</p>
+            
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Your Call</h3>
+                    <p>Tell us your need. We listen and understand the situation.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Quick Check</h3>
+                    <p>30-minute review of your cash flow and business. Simple, no complex paperwork.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Approval</h3>
+                    <p>Senior team approves. Fast decision for your situation.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Money Transferred</h3>
+                    <p>RTGS/NEFT to your account within 48 hours. No delays.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Why We Exist</h2>
+            <p class="section-subtitle">Founded January 2025 | Chennai, India</p>
+            
+            <div class="about-content">
+                <p>Indian businesses lose opportunities when banks move too slowly. Good businesses get stuck waiting for paperwork and approvals that take months.</p>
+                
+                <div class="mission-statement">
+                    "Banks are built for yesterday's rules. We are built for tomorrow's opportunities."
+                </div>
+
+                <p>We provide bridge capital so you never miss a deal because of timing. Our job is simple: get you money when you need it, so you can grow. <strong>Grow with us.</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="founders" class="founders">
+        <div class="container">
+            <h2 class="section-title">Our Thinking</h2>
+            <div class="founders-content">
+                <p><strong>Three ways to serve Indian business</strong></p>
+                <p>We saw good businesses losing deals because banks were too slow. So we built three desks to solve different needs.</p>
+                
+                <ul class="founders-list">
+                    <li><strong>SME Growth Capital:</strong> Fast money for daily business needs. When you need cash in days, not months.</li>
+                    <li><strong>Institutional Banking Desk:</strong> Proper bank capital through partners. For bigger needs with full documentation.</li>
+                    <li><strong>Big Whale Desk:</strong> Custom solutions for large companies. Complex deals with senior attention.</li>
+                </ul>
+                
+                <p>We work quietly in the background. You focus on your business. We handle the capital.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Talk to Us</h2>
+            <p class="section-subtitle">All conversations are private and confidential</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>Get in Touch</h3>
+                    <p><a href="mailto:contact@grocapital.in">contact@grocapital.in</a></p>
+                    <p style="margin-top: 0.8rem; font-size: 0.95rem; color: #7a8a9d;">We reply within 2 hours and connect you to right desk</p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>Our Desks</h3>
+                    <p style="font-size: 0.95rem; color: #5a6c7d; line-height: 1.8;">
+                        <strong>SME Desk:</strong> Up to ₹11 Crores<br>
+                        <strong>Banking Desk:</strong> Institutional funding<br>
+                        <strong>Whale Desk:</strong> ₹2 Crores and above
+                    </p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: #7a8a9d; font-style: italic;">Direct desk emails on request</p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>Our Location</h3>
+                    <p>Chennai, India</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 GroCapital. All rights reserved. | Strategic Liquidity. Absolute Discretion.</p>
+    </footer>
+</body>
+</html>
